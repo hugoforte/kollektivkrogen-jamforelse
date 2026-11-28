@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kollektivkrogen jämförelse</title>
+<meta name="description" content="Kollektivkrogens nya webbplats jämförd med den nuvarande: skärmbilder och Lighthouse-mätningar.">
+<style>
+  :root {
+    --ink: #251f12;
+    --muted: #6b6457;
+    --rule: #dacdb2;
+    --band: #f4f1ea;
+    --paper: #ffffff;
+    --good: #2f6b3a;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --ink: #eee8dc; --muted: #b3ab9c; --rule: #4a4436; --band: #24211b; --paper: #171510; --good: #8fcf98; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --ink: #eee8dc; --muted: #b3ab9c; --rule: #4a4436; --band: #24211b; --paper: #171510; --good: #8fcf98; color-scheme: dark; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+  main { max-width: 1040px; margin: 0 auto; padding-block: 0 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.25; text-wrap: balance; }
+  h1 { font-size: clamp(30px, 6vw, 46px); margin: 48px 0 12px; }
+  h2 { font-size: clamp(24px, 4vw, 32px); margin: 56px 0 12px; }
+  h3 { font-size: 20px; margin: 28px 0 8px; }
+  p { margin: 0 0 12px; max-width: 68ch; }
+  .lead { font-size: 19px; color: var(--muted); }
+  a { color: inherit; text-underline-offset: 3px; }
+  .facts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 28px 0 0; padding: 0; list-style: none; }
+  .facts li { background: var(--band); border-radius: 10px; padding: 18px 20px; }
+  .facts strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 30px; color: var(--good); }
+  .facts span { color: var(--muted); font-size: 15px; }
+  .pair { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; margin: 12px 0 8px; }
+  .pair.phone { max-width: 640px; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .scroll { overflow-x: auto; min-width: 0; margin: 16px 0 8px; }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font-weight: 600; vertical-align: bottom; white-space: normal; }
+  tbody tr.new td { font-weight: 600; }
+  .small { font-size: 13px; color: var(--muted); max-width: none; }
+  ul.list { padding-left: 20px; max-width: 68ch; }
+  ul.list li { margin-bottom: 8px; }
+  .cols { display: grid; gap: 24px; }
+  @media (min-width: 760px) { .cols { grid-template-columns: 1fr 1fr; } }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .button { display: inline-block; padding: 10px 18px; border: 1px solid var(--ink); border-radius: 999px; text-decoration: none; }
+  footer { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Kollektivkrogens webbplats, ny och snabbare</h1>
+<p class="lead">Samma innehåll som på kollektivkrogen.se, byggt som enkla webbsidor. Här jämförs den nya versionen med den nuvarande, med siffror från Googles mätverktyg Lighthouse.</p>
+
+<ul class="facts">
+  <li><strong>1,7 s</strong><span>tills startsidans stora bild syns på en mobil, mot 10,1 s i dag</span></li>
+  <li><strong>0,3 MB</strong><span>att ladda ner för startsidan på mobilen, mot 5,1 MB i dag</span></li>
+  <li><strong>100 av 100</strong><span>i Lighthouse prestandapoäng för startsidan på mobil, mot 65 i dag</span></li>
+</ul>
+
+<h2>Startsidan</h2>
+<p>Första skärmen, innan besökaren har scrollat.</p>
+<h3>Mobil</h3>
+<div class="pair phone">
+  <figure><img src="bilder/gammal-hem-mobil.jpg" width="780" height="1688" alt="Nuvarande startsida på en mobil" loading="lazy"><figcaption>I dag (Wix)</figcaption></figure>
+  <figure><img src="bilder/ny-hem-mobil.jpg" width="780" height="1688" alt="Nya startsidan på en mobil" loading="lazy"><figcaption>Ny</figcaption></figure>
+</div>
+<h3>Dator</h3>
+<div class="pair">
+  <figure><img src="bilder/gammal-hem-dator.jpg" width="1200" height="750" alt="Nuvarande startsida på en dator" loading="lazy"><figcaption>I dag (Wix)</figcaption></figure>
+  <figure><img src="bilder/ny-hem-dator.jpg" width="1200" height="750" alt="Nya startsidan på en dator" loading="lazy"><figcaption>Ny</figcaption></figure>
+</div>
+
+<h2>Menyn</h2>
+<p>I dag visas menyn som en PDF. På den nya sidan är menyn vanlig text i samma typsnitt som PDF:en, så den går att läsa på mobilen utan att zooma, och den fungerar med sökfunktionen i webbläsaren och med skärmläsare.</p>
+<h3>Mobil</h3>
+<div class="pair phone">
+  <figure><img src="bilder/gammal-meny-mobil.jpg" width="780" height="1688" alt="Nuvarande menysida på en mobil, med menyn som PDF" loading="lazy"><figcaption>I dag (Wix, PDF)</figcaption></figure>
+  <figure><img src="bilder/ny-meny-mobil.jpg" width="780" height="1688" alt="Nya menysidan på en mobil, med menyn som text" loading="lazy"><figcaption>Ny (text)</figcaption></figure>
+</div>
+<h3>Dator</h3>
+<div class="pair">
+  <figure><img src="bilder/gammal-meny-dator.jpg" width="1200" height="750" alt="Nuvarande menysida på en dator" loading="lazy"><figcaption>I dag (Wix, PDF)</figcaption></figure>
+  <figure><img src="bilder/ny-meny-dator.jpg" width="1200" height="750" alt="Nya menysidan på en dator" loading="lazy"><figcaption>Ny (text)</figcaption></figure>
+</div>
+
+<h2>Mätningen</h2>
+<p>Lighthouse mäter hur snabbt en sida laddar på en simulerad mobil med långsam uppkoppling. Den nya startsidan visar sin stora bild på 1,7 sekunder i stället för 10,1, laddar ner ungefär en sextondel så mycket data och gör 13 förfrågningar i stället för 214. Menysidan går från 7,2 till 1,5 sekunder.</p>
+<div class="scroll">
+<table>
+  <thead>
+    <tr><th>Sida</th><th>Prestanda (0–100)</th><th>Största innehållet synligt (LCP)</th><th>Första innehållet synligt (FCP)</th><th>Blockerad tid (TBT)</th><th>Layoutförskjutning (CLS)</th><th>Nedladdat</th><th>Förfrågningar</th><th>Prestanda på dator</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Startsidan i dag</td><td>65</td><td>10,1 s</td><td>2,7 s</td><td>288 ms</td><td>0,011</td><td>4 971 KiB</td><td>214</td><td>92</td></tr>
+    <tr class="new"><td>Startsidan ny</td><td>100</td><td>1,7 s</td><td>0,9 s</td><td>9 ms</td><td>0,000</td><td>297 KiB</td><td>13</td><td>100</td></tr>
+    <tr><td>Menyn i dag</td><td>66</td><td>7,2 s</td><td>2,4 s</td><td>269 ms</td><td>0,005</td><td>2 454 KiB</td><td>198</td><td>97</td></tr>
+    <tr class="new"><td>Menyn ny</td><td>100</td><td>1,5 s</td><td>0,8 s</td><td>28 ms</td><td>0,000</td><td>130 KiB</td><td>7</td><td>100</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="small">Uppmätt 28 november 2026 med Lighthouse 12.8.2 i Chrome 158, bara prestandadelen, med en ny webbläsare för varje körning. Varje siffra är medianen av tre körningar. Mobil: Lighthouses standardinställning, med simulerad långsam 4G (150 ms fördröjning, 1,6 Mbit/s) och fyra gånger långsammare processor, på en emulerad Moto G Power (412 × 823 punkter). Dator: Lighthouses datorinställning (40 ms, 10 Mbit/s, 1350 × 940 punkter). ”I dag” är www.kollektivkrogen.se och www.kollektivkrogen.se/meny, ”ny” är kollektivkrogen-menu.vercel.app och kollektivkrogen-menu.vercel.app/meny. LCP: när det största innehållet, oftast en bild, syns. FCP: när något första syns. TBT: hur länge sidan inte svarar på tryck medan den laddar. CLS: hur mycket innehållet hoppar när sidan laddar; 0 är bäst. Siffrorna gäller just de här mätningarna och kan variera något mellan körningar.</p>
+
+<h2>Vad som är kvar och vad som ändras</h2>
+<div class="cols">
+  <div>
+    <h3>Kvar</h3>
+    <ul class="list">
+      <li>Bordsbokningen: samma Bordsbokaren som i dag, inbäddad på sidan Boka bord.</li>
+      <li>Innehållet: texterna, bilderna, logotypen och färgerna från dagens webbplats.</li>
+      <li>Samma menyval: Meny, Boka bord, Abonnera, Scen, Om oss, Kontakt och Delägare inlogg.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Ändras</h3>
+    <ul class="list">
+      <li>Menyn är text på sidan i stället för en PDF.</li>
+      <li>Formuläret på Scen-sidan öppnar besökarens e-postprogram med svaren ifyllda, adresserat till scen.kollektivkrogen@gmail.com, i stället för att skickas från sidan.</li>
+      <li>Instagramflödet blir en länk till Instagramkontot.</li>
+    </ul>
+  </div>
+</div>
+
+<section>
+  <h2>Möjliga nästa steg</h2>
+  <p>Längre fram skulle ett eget bokningssystem kunna byggas in i webbplatsen, om det blir aktuellt.</p>
+</section>
+
+<h2>Titta själv</h2>
+<p>Den nya webbplatsen ligger på en egen adress och är dold för sökmotorer, så den konkurrerar inte med kollektivkrogen.se.</p>
+<div class="links">
+  <a class="button" href="https://kollektivkrogen-menu.vercel.app/">Nya startsidan</a>
+  <a class="button" href="https://kollektivkrogen-menu.vercel.app/meny">Nya menyn</a>
+  <a class="button" href="https://www.kollektivkrogen.se/">Dagens webbplats</a>
+</div>
+
+<footer><p class="small">Den här sidan är dold för sökmotorer.</p></footer>
+</main>
+</body>
+</html>
