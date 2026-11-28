@@ -41,6 +41,8 @@
   figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; }
   figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
   .scroll { overflow-x: auto; min-width: 0; margin: 16px 0 8px; }
+  /* The table scrolls sideways on phones; Safari reaches the box by keyboard only through its tabindex. */
+  .scroll:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
   table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; font-variant-numeric: tabular-nums; }
   th, td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
   th:first-child, td:first-child { text-align: left; }
@@ -96,7 +98,7 @@
 
 <h2>Mätningen</h2>
 <p>Lighthouse mäter hur snabbt en sida laddar på en simulerad mobil med långsam uppkoppling. Den nya startsidan visar sin stora bild på 1,7 sekunder i stället för 10,1, laddar ner ungefär en sextondel så mycket data och gör 13 förfrågningar i stället för 214. Menysidan går från 7,2 till 1,5 sekunder.</p>
-<div class="scroll">
+<div class="scroll" tabindex="0" role="region" aria-label="Lighthouse-mätningar">
 <table>
   <thead>
     <tr><th>Sida</th><th>Prestanda (0–100)</th><th>Största innehållet synligt (LCP)</th><th>Första innehållet synligt (FCP)</th><th>Blockerad tid (TBT)</th><th>Layoutförskjutning (CLS)</th><th>Nedladdat</th><th>Förfrågningar</th><th>Prestanda på dator</th></tr>
